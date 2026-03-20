@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span class="js-year"></span> Vaelsys. All rights reserved.</p>
+    <p class="footer-note">
+      {% if page.footer_note %}
+        {{ page.footer_note }}
+      {% else %}
+        This is the official Vaelsys security advisory site for product vulnerabilities.
+      {% endif %}
+    </p>
+  </div>
+</footer>
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2025_07_0003 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2025_07_0003</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2025_07_0003: Vaelsys improper authorization in user creation handler</h1>
+          <p class="advisory-subtitle">
+            The reported ability to create user accounts via the User Creation Handler
+            requires administrative privileges and reflects intended functionality, with no security
+            impact identified.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2025_07_0003</div>
+          <div><span class="meta-label">CVE Identifier:</span> CVE-2025-8261</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> /grid/vgrid_server.php (xajax)</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-low">None</span></div>
+          <div><span class="meta-label">Status:</span> No security impact.</div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-03-20</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-03-20</div>
+        </div>
+      </header>
+    </section>
+
+
+    <section class="card">
+      <h2>Summary</h2>
+      <p>
+        A report was submitted claiming that the Vaelsys V4 platform allows arbitrary user account
+        creation, including the creation of administrative users, by sending crafted POST requests
+        to the <code>grid/vgrid_server.php</code> endpoint and bypassing authentication and
+        authorization controls.
+      </p>
+      <p>
+        During Vaelsys internal testing and code review, this behavior could not be reproduced.
+        User creation operations were confirmed to require a valid session authenticated with
+        administrative privileges. Attempts to create users using unauthenticated sessions, or
+        sessions authenticated as non-administrative users, were unsuccessful.
+      </p>
+      <p>
+        As a result, the reported behavior reflects intended functionality rather than a security
+        vulnerability. An authenticated administrator is only able to perform actions that are
+        already permitted by their assigned role, and no authentication bypass, privilege
+        escalation, or unauthorized access was identified.
+      </p>
+    </section>
+
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      None
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as <strong>VSEC_V4_2025_07_0003</strong> and publicly as
+        <strong>CVE-2025-8261</strong>. See the official CVE record at
+        <a href="https://www.cve.org/CVERecord?id=CVE-2025-8261">cve.org</a>,
+        and further details at
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8261">NVD</a>.
+      </p>
+
+      <h3>Severity</h3>
+      <p>
+        Vaelsys has assessed the practical security impact of this report as
+        <span class="severity severity-low">None</span>. The reported behavior requires
+        administrative privileges and does not allow actions beyond those already permitted
+        to authenticated administrator accounts.
+      </p>
+
+      <h3>Authentication and authorization clarification</h3>
+      <p>
+        The vulnerability report claims that user accounts can be created via the
+        <code>xajax</code> interface without authentication by submitting crafted POST requests
+        to the <code>vgrid_server.php</code> endpoint.
+      </p>
+
+      <p>
+        During internal testing and code review, Vaelsys was not able to reproduce this behavior.
+        User creation operations were confirmed to require a valid session authenticated with
+        administrative privileges. Attempts to perform user creation using unauthenticated
+        sessions, or sessions authenticated as operator or advanced operator users, were
+        unsuccessful.
+      </p>
+
+      <p>
+        As a result, the reported behavior reflects intended functionality rather than a security
+        vulnerability. An authenticated administrator is only able to create user accounts in
+        accordance with their assigned role, and no authentication bypass, privilege escalation,
+        or unauthorized access was identified.
+      </p>
+
+      <p>
+        The reporter also identified a separate vulnerability, tracked as
+        VSEC-V4-2025-07-0001 / CVE-2025-8259, which affects a different execution path
+        via the <code>execute_DataObjectProc</code> channel. That issue did allow access to certain
+        resources using unauthenticated sessions.
+      </p>
+
+      <p>
+        The vulnerability described in this advisory uses a different attack vector based on the
+        <code>xajax</code> channel, which does not appear to be vulnerable to unauthenticated access.
+        Nevertheless, the security of this channel has been reviewed and improved, and it now correctly
+        returns an HTTP 401 (Unauthorized) response when accessed without authentication.
+        Additional details can be found in the advisory for
+        VSEC-V4-2025-07-0001.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability verification</h2>
+      <p>
+        Vaelsys provides a proof-of-concept script that can be used to verify the described
+        behaviour:
+      </p>
+
+      <pre><a href="../assets/tests/VSEC-V4-2025-07-0003.py">VSEC-V4-2025-07-0003.py</a></pre>
+
+      <p>
+        The script sends a crafted request to the affected endpoint to verify whether an user
+        is able to create other users using xajax calls.
+      </p>
+
+      <h3>Script usage</h3>
+      <pre><code>usage: VSEC-V4-2025-07-0003.py [-h] -H HOST -p PORT -s SESSION [-v]
+
+    required arguments:
+      -H, --host       Target host or IP address
+      -p, --port       Web interface port
+      -s, --session    Valid PHP session ID
+
+    optional arguments:
+      -v, --verbose    Enable verbose output</code></pre>
+
+      <h3>Session requirements</h3>
+      <p>
+        The <code>SESSION</code> parameter must be a valid PHP session identifier used by the Vaelsys web
+        interface.
+      </p>
+
+      <p>
+        Requests performed using unauthenticated sessions, or sessions authenticated as operator
+        or advanced operator users, will fail as intended.
+        The user creation can only be performed when using a session associated with an
+        administrator account.
+      </p>
+
+    </section>
+
+
+    <section class="card">
+      <h2>Resolution</h2>
+
+      <h3>Fixes</h3>
+      <p>
+        No fixes have been issued for this report, as the described behavior was confirmed to be
+        intended functionality and does not constitute a security vulnerability.
+      </p>
+
+      <h3>Published updates</h3>
+      <p>
+        No software updates have been released in relation to this report.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Workarounds and mitigations</h2>
+      <p>
+        No specific workarounds or mitigations are required for this issue.
+      </p>
+      <p>
+        Based on Vaelsys’ analysis, the reported behavior does not allow actions beyond those already
+        permitted to authenticated administrative users, and no change in system configuration or
+        operational practices is necessary.
+      </p>
+      <p>
+        Administrators are encouraged to continue following general security best practices, but no
+        additional measures are required as a result of this report.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+      <p>
+        Information about this vulnerability leverages public research contained in
+        <a href="https://github.com/waiwai24/0101/tree/main/CVEs/Vaelsys">0101/CVEs/Vaelsys</a>
+        and contributions by
+        <a href="https://github.com/waiwai24/0101/commits?author=waiwai24">GitHub user waiwai24</a>,
+        together with publicly available CVE and NVD records.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-03-20</strong> – Initial advisory publication for VSEC_V4_2025_07_0003 / CVE-2025-8261.</li>
+        <li><strong>2026-03-20</strong> – Fix released.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2025_07_0003.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

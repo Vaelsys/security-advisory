@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VaelsysV4 Security Advisories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VaelsysV4</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero hero-compact">
+      <h1>VaelsysV4 Security Advisories</h1>
+      <p class="hero-subtitle">
+        Published security notifications affecting VaelsysV4.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Advisory list</h2>
+      <p>
+        This page lists security advisories and notifications related to VaelsysV4. Each notification ID links to a
+        dedicated advisory page with full details.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="advisory-table">
+          <thead>
+            <tr>
+              <th>Notification ID</th>
+              <th>Title</th>
+              <th>Product / Component</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Published</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="../advisories/VSEC_V4_2026_03_0001.html" class="notification-link">
+                  VSEC-V4-2026-03-0001
+                </a>
+              </td>
+              <td>Vaelsys OS command injection in vgrid_server.php (setSystemTimezone) (CVE-2026-2952)</td>
+              <td>Vifence3-VaelsysV4 web interface / vgrid_server.php (execute_DataObjectProc)</td>
+              <td><span class="severity severity-high">High</span></td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>2026-03-20</td>
+              <td>2026-03-20</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="../advisories/VSEC_V4_2025_07_0003.html" class="notification-link">
+                  VSEC-V4-2025-07-0003
+                </a>
+              </td>
+              <td>Vaelsys improper authorization in user creation handler (CVE-2025-8261)</td>
+              <td>Vifence3-VaelsysV4 web interface / vgrid_server.php (xajax)</td>
+              <td><span class="severity severity-low">None</span></td>
+              <td><span class="severity severity-low">Revised</span></td>
+              <td>2026-03-20</td>
+              <td>2026-03-20</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="../advisories/VSEC_V4_2025_07_0002.html" class="notification-link">
+                  VSEC-V4-2025-07-0002
+                </a>
+              </td>
+              <td>Vaelsys MD5 hash leakage (CVE-2025-8260)</td>
+              <td>Vifence3-VaelsysV4 web interface / vgrid_server.php (xajax)</td>
+              <td><span class="severity severity-medium">Medium</span></td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>2026-03-20</td>
+              <td>2026-03-20</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="../advisories/VSEC_V4_2025_07_0001.html" class="notification-link">
+                  VSEC-V4-2025-07-0001
+                </a>
+              </td>
+              <td>Vaelsys OS command injection in vgrid_server.php (testConnectivity) (CVE-2025-8259)</td>
+              <td>Vifence3-VaelsysV4 / vgrid_server.php (execute_DataObjectProc)</td>
+              <td><span class="severity severity-high">High</span></td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>2026-03-20</td>
+              <td>2026-03-20</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Reporting new vulnerabilities</h2>
+      <p>
+        To report a new security vulnerability in VaelsysV4 or any other Vaelsys product, please email
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> as described in our vulnerability reporting
+        policy on the <a href="../index.html">main security advisory page</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">VaelsysV4 security advisory listing.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

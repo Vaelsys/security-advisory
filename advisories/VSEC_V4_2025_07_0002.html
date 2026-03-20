@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2025_07_0002 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2025_07_0002</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2025_07_0002: Vaelsys MD5 hash leakage</h1>
+          <p class="advisory-subtitle">
+            Authenticated administrative users are able to access and disclose MD5 password hashes belonging to other user accounts.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2025_07_0002</div>
+          <div><span class="meta-label">CVE Identifier:</span> CVE-2025-8260</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> /grid/vgrid_server.php (xajax)</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-medium">Medium</span></div>
+          <div><span class="meta-label">Status:</span> <span class="severity severity-low">Fixed</span></div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-03-20</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-03-20</div>
+        </div>
+      </header>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <p>
+        A sensitive information exposure issue was identified in the Vifence3/VaelsysV4 web interface that allows
+        authenticated administrative users to list the MD5 password hashes of other user accounts.
+        This behavior exposes credential material that should not be accessible, even to privileged users.
+      </p>
+      <p>
+        If a weak or commonly used password is in place, an administrative user could potentially recover the
+        original password through offline hash cracking techniques and impersonate another user.
+        This could result in a loss of confidentiality and accountability, as actions could be performed under
+        a different user identity.
+      </p>
+      <p>
+        However, because all affected accounts hold administrative privileges, successful exploitation does not
+        grant additional functional access beyond what the attacker already possesses with their own account.
+        As a result, the practical impact is limited, since an administrative user cannot access functionality
+        or resources that are not already available to them.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      <ul>
+        <li>Vifence3 – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 8) – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 10) – 4.0.0-5.1.0</li>
+        <li>VaelsysV4 (VaelsysOS 12) – 5.1.1-5.4.0</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as <strong>VSEC_V4_2025_07_0002</strong> and publicly as
+        <strong>CVE-2025-8260</strong>. See the official CVE record at
+        <a href="https://www.cve.org/CVERecord?id=CVE-2025-8260">cve.org</a>,
+        and further details at
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8260">NVD</a>.
+      </p>
+
+      <h3>Severity</h3>
+      <p>
+        Public scoring for this issue varies, with some sources assigning a CVSS v3.1 base score around
+        7.5 (High) and others a lower score around 3.x–4.x (Low/Medium)
+        (<a href="https://www.cvedetails.com/cve/CVE-2025-8260/">cvedetails.com</a>,
+        <a href="https://app.opencve.io/cve/CVE-2025-8260">OpenCVE</a>). Vaelsys treats this as a
+        <span class="severity severity-medium">Medium</span> severity weakness.
+      </p>
+
+      <h3>Authentication requirements clarification</h3>
+      <p>
+        Although the vulnerability report states that the issue can be exploited using an unauthenticated
+        PHP session, Vaelsys has not been able to reproduce this behavior during internal testing.
+        Based on our analysis, exploitation of this vulnerability requires a session authenticated
+        with administrative privileges.
+      </p>
+
+      <p>
+        Attempts to reproduce the issue using unauthenticated sessions, as well as sessions authenticated
+        as operator or advanced operator users, were unsuccessful, even on vulnerable systems.
+      </p>
+
+      <p>
+        The reporter also identified a separate vulnerability, tracked as
+        VSEC-V4-2025-07-0001 / CVE-2025-8259, which affects a different execution path
+        via the <code>execute_DataObjectProc</code> channel. That issue did allow access to certain
+        resources using unauthenticated sessions.
+      </p>
+
+      <p>
+        The vulnerability described in this advisory uses a different attack vector based on the
+        <code>xajax</code> channel, which does not appear to be vulnerable to unauthenticated access.
+        Nevertheless, the security of this channel has been reviewed and improved, and it now correctly
+        returns an HTTP 401 (Unauthorized) response when accessed without authentication.
+        Additional details can be found in the advisory for
+        VSEC-V4-2025-07-0001.
+      </p>
+    </section>
+
+
+    <section class="card">
+      <h2>Vulnerability verification</h2>
+      <p>
+        Vaelsys provides a proof-of-concept script that can be used to verify whether a target system
+        is vulnerable to VSEC_V4_2025_07_0002:
+      </p>
+
+      <pre><a href="../assets/tests/VSEC-V4-2025-07-0002.py">VSEC-V4-2025-07-0002.py</a></pre>
+
+      <p>
+        The script sends a crafted request to the affected endpoint in order to determine whether
+        MD5 password hashes of other users can be listed by an authenticated administrator.
+      </p>
+
+      <h3>Script usage</h3>
+      <pre><code>usage: VSEC-V4-2025-07-0002.py [-h] -H HOST -p PORT -s SESSION [-v]
+
+    required arguments:
+      -H, --host       Target host or IP address
+      -p, --port       Web interface port
+      -s, --session    Valid PHP session ID
+
+    optional arguments:
+      -v, --verbose    Enable verbose output</code></pre>
+
+      <h3>Session requirements</h3>
+      <p>
+        The <code>SESSION</code> parameter must be a valid PHP session identifier used by the Vaelsys web
+        interface.
+
+      <p>
+        Requests made with an unauthenticated session, or with a session authenticated as an
+        operator or advanced operator, will fail even on vulnerable systems. The vulnerability
+        can only be successfully exploited when using a session associated with an administrator account.
+      </p>
+
+      <p>
+        If the target system is vulnerable and the script is executed with an administrator-level
+        session, the script will confirm the issue by successfully retrieving MD5 password hashes
+        belonging to other user accounts. Otherwise, the script will report the target as not vulnerable.
+      </p>
+    </section>
+
+
+    <section class="card">
+      <h2>Resolution</h2>
+      <h3>Fixes</h3>
+      <p>
+        The issue was resolved by ensuring that user objects returned by the server no longer include
+        password hash information under any circumstances.
+      </p>
+
+      <p>
+        Specifically, the logic responsible for serializing and returning user data was reviewed and
+        modified so that password hashes are never exposed in server responses, even to authenticated
+        administrative users.
+      </p>
+
+      <p>
+        In addition, access control checks were verified to confirm that lower-privileged roles,
+        such as operator and advanced operator, do not have and did not previously have the ability
+        to create or modify user accounts. As a result, these roles are not and were not able to
+        access password hash data before or after the remediation.
+      </p>
+
+      <p>
+        Due to technical constraints on existing deployed devices, the password hashing technology
+        has not been changed as part of this remediation. Migrating to a different hashing algorithm
+        would require resetting all user accounts on the devices after the update, which is not
+        feasible for already deployed systems.
+      </p>
+
+      <p>
+        While MD5 is considered a legacy hashing algorithm, it remains acceptable when used
+        with strong, high-entropy passwords. The exposure risk has been mitigated by preventing any
+        access to password hashes. Future versions of the software will replace the current hashing
+        mechanism with a more modern and robust password hashing technology.
+      </p>
+
+      <h3>Published updates</h3>
+      <p>
+        Updated software versions have been released for all non-discontinued products to address this vulnerability.
+Customers using supported VaelsysV4 platforms are strongly advised to upgrade to the fixed versions listed above in order to fully remediate the issue.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="response-matrix">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Fixed Version</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vifence3</td>
+              <td>All versions</td>
+              <td><span class="severity severity-high">Affected</span></td>
+              <td>Discontinued product</td>
+              <td>Ensure all passwords are strong, apply network mitigations, do not expose web interface to public networks. Consider updating to a newer VaelsysV4 device.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 8</td>
+              <td>All versions</td>
+              <td><span class="severity severity-high">Affected</span></td>
+              <td>Discontinued product</td>
+              <td>Ensure all passwords are strong, apply network mitigations, do not expose web interface to public networks. Consider updating to a newer VaelsysV4 device.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 10</td>
+              <td>4.0.0-5.1.0</td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>5.1.1</td>
+              <td>Ensure all passwords are strong, update to 5.1.1 using automatic updates, Apply network mitigations, do not expose web interface to public networks.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 12</td>
+              <td>5.1.1-5.4.0</td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>5.4.1</td>
+              <td>Ensure all passwords are strong, update to 5.4.1 using automatic updates, Apply network mitigations, do not expose web interface to public networks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Workarounds and mitigations</h2>
+      <ul>
+        <li>
+          Ensure that all user accounts, especially administrative accounts, use strong, high-entropy
+          passwords that are not reused across systems.
+        </li>
+        <li>Restrict network access to web interface to trusted administrative networks only.</li>
+        <li>Replace discontinued Vifence3 devices with newer VaelsysV4 systems, which are actively maintained and receive regular security updates.</li>
+        <li>Update VaelsysV4 devices to fixed versions using integrated updating tool.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+      <p>
+        Information about this vulnerability leverages public research contained in
+        <a href="https://github.com/waiwai24/0101/tree/main/CVEs/Vaelsys">0101/CVEs/Vaelsys</a>
+        and contributions by
+        <a href="https://github.com/waiwai24/0101/commits?author=waiwai24">GitHub user waiwai24</a>,
+        together with publicly available CVE and NVD records.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-03-20</strong> – Initial advisory publication for VSEC_V4_2025_07_0002 / CVE-2025-8260.</li>
+        <li><strong>2026-03-20</strong> – Fix released.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2025_07_0002.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

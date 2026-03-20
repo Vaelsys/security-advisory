@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2025_07_0001 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2025_07_0001</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2025_07_0001: Vaelsys OS command injection in vgrid_server.php (testConnectivity)</h1>
+          <p class="advisory-subtitle">
+            OS command injection vulnerability in the execute_DataObjectProc function in Vifence3/VaelsysV4 web interface allowing remote
+            attackers to execute arbitrary commands as a low privilege Linux user via the xajaxargs parameter.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2025_07_0001</div>
+          <div><span class="meta-label">CVE Identifier:</span> CVE-2025-8259</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> /grid/vgrid_server.php (execute_DataObjectProc)</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-high">High</span></div>
+          <div><span class="meta-label">Status:</span> <span class="severity severity-low">Fixed</span></div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-03-20</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-03-20</div>
+        </div>
+      </header>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <p>
+        A command injection vulnerability was identified in Vifence3/VaelsysV4 web interface within the <code>execute_DataObjectProc</code>
+        function in <code>/grid/vgrid_server.php</code>. The handler processes the <code>xajaxargs</code> parameter
+        without sufficient sanitization, enabling attackers to inject arbitrary operating system commands.
+      </p>
+      <p>
+Successful exploitation allows a remote attacker to execute arbitrary commands with the privileges of the web server process user <code>www-data</code>.
+While this user is non-privileged and direct full system compromise is unlikely without additional privilege-escalation exploits, the vulnerability can still be leveraged to potentially access or exfiltrate sensitive information and to modify the web interface or application behavior for malicious purposes.
+      </p>
+      <p>
+        Exploitation of this vulnerability requires only network access to the Vaelsys web interface and
+        a valid PHP session identifier. Authentication is not required, provided the session is active and
+        correctly formatted, as can be obtained from the application login interface.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      <ul>
+        <li>Vifence3 – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 8) – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 10) – 4.0.0-5.1.0</li>
+        <li>VaelsysV4 (VaelsysOS 12) – 5.1.1-5.4.0</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as VSEC_V4_2025_07_0001 and publicly as
+        CVE-2025-8259. See the official CVE record at
+        <a href="https://www.cve.org/CVERecord?id=CVE-2025-8259">cve.org</a>
+        and related entries on <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8259">NVD</a>.
+      </p>
+
+      <h3>Severity</h3>
+      <p>
+        Public sources rate this vulnerability as <span class="severity severity-high">High</span>, with a CVSS v3.1
+        base score of approximately 7.3 due to remote exploitability and the potential for complete compromise of the
+        affected system
+        (<a href="https://app.opencve.io/cve/CVE-2025-8259">OpenCVE</a>,
+        <a href="https://securityvulnerability.io/vulnerability/CVE-2025-8259">securityvulnerability.io</a>).
+      </p>
+    </section>
+
+  <section class="card">
+    <h2>Vulnerability verification</h2>
+    <p>
+      Vaelsys provides a proof-of-concept script that can be used to verify whether a target system
+      is vulnerable to VSEC_V4_2025_07_0001 / CVE-2025-8259:
+    </p>
+
+    <pre><a href="../assets/tests/VSEC-V4-2025-07-0001.py">VSEC-V4-2025-07-0001.py</a></pre>
+
+    <p>
+      The script sends a crafted request to the vulnerable
+      <code>execute_DataObjectProc</code> handler and checks whether command execution is possible.
+      A valid PHP session identifier is required, but authentication is <strong>not</strong> necessary.
+    </p>
+
+    <h3>Script usage</h3>
+    <pre><code>usage: VSEC-V4-2025-07-0001.py [-h] -H HOST -p PORT -s SESSION [-v]
+
+  required arguments:
+    -H, --host       Target host or IP address
+    -p, --port       Web interface port
+    -s, --session    Valid PHP session ID
+
+  optional arguments:
+    -v, --verbose    Enable verbose output</code></pre>
+
+    <h3>Session requirements</h3>
+    <p>
+      The <code>SESSION</code> parameter must be a valid PHP session identifier used by the Vaelsys web
+      interface. This session does not need to be authenticated and can be obtained directly from the
+      application login page prior to authentication.
+
+      Vulnerable devices will be tested vulnerable with both authenticated and not authenticated PHP sessions.
+    </p>
+
+    <p>
+      If the target is vulnerable, the script will confirm successful command execution under the
+      privileges of the web server process user by returning 0. The script will return 1 otherwhise. If <code>-vv</code>
+      is applied, visual feedback will be shown.
+    </p>
+  </section>
+
+    <section class="card">
+      <h2>Resolution</h2>
+      <h3>Fixes</h3>
+      <p>The issue was resolved by addressing two independent security weaknesses.</p>
+
+      <p>First, the input validation flaw that allowed bash command injection was fixed. The system now properly validates and sanitizes user-supplied input, preventing the injection and execution of arbitrary commands and blocking any command output from being returned.</p>
+
+      <p>Second, the authentication mechanism in vgrid_server.php, specifically within the execute_DataObjectProc channel, was reviewed and corrected. This channel previously allowed the execution of certain operations without the required authentication checks. Proper authentication validation has now been enforced for all executable actions.</p>
+
+      <p>Additionally, the ajax channel of the same component was reviewed and confirmed not to expose sensitive information. Its authentication handling was improved to correctly return an HTTP 401 (Unauthorized) response when a request is made by an unauthenticated user.</p>
+
+      <h3>Published updates</h3>
+      <p>
+        Updated software versions have been released for all non-discontinued products to address this vulnerability.
+Customers using supported VaelsysV4 platforms are strongly advised to upgrade to the fixed versions listed above in order to fully remediate the issue.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="response-matrix">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Fixed Version</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vifence3</td>
+              <td>All versions</td>
+              <td><span class="severity severity-high">Affected</span></td>
+              <td>Discontinued product</td>
+              <td>Apply network mitigations, do not expose web interface to public networks. Consider updating to a newer VaelsysV4 device.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 8</td>
+              <td>All versions</td>
+              <td><span class="severity severity-high">Affected</span></td>
+              <td>Discontinued product</td>
+              <td>Apply network mitigations, do not expose web interface to public networks. Consider updating to a newer VaelsysV4 device.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 10</td>
+              <td>4.0.0-5.1.0</td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>5.1.1</td>
+              <td>Update to 5.1.1 using automatic updates, Apply network mitigations, do not expose web interface to public networks.</td>
+            </tr>
+            <tr>
+              <td>VaelsysV4 - VaelsysOS 12</td>
+              <td>5.1.1-5.4.0</td>
+              <td><span class="severity severity-low">Fixed</span></td>
+              <td>5.4.1</td>
+              <td>Update to 5.4.1 using automatic updates, Apply network mitigations, do not expose web interface to public networks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Workarounds and mitigations</h2>
+      <ul>
+        <li>Restrict network access to web interface to trusted administrative networks only.</li>
+        <li>Replace discontinued Vifence3 devices with newer VaelsysV4 systems, which are actively maintained and receive regular security updates.</li>
+        <li>Update VaelsysV4 devices to fixed versions using integrated updating tool.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+      <p>
+        Information about this vulnerability is based in part on public research and proof-of-concept material from
+        the repository
+        <a href="https://github.com/waiwai24/0101/tree/main/CVEs/Vaelsys">0101/CVEs/Vaelsys</a>
+        and the contributions by
+        <a href="https://github.com/waiwai24/0101/commits?author=waiwai24">GitHub user waiwai24</a>,
+        as well as public CVE and NVD records.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-03-20</strong> – Initial advisory publication for VSEC_V4_2025_07_0001 / CVE-2025-8259.</li>
+        <li><strong>2026-03-20</strong> – Fix released.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2025_07_0001.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vaelsys Security Advisories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Security Advisory</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Vaelsys Security Advisories</h1>
+      <p class="hero-subtitle">
+        Transparency and timely communication about security vulnerabilities in Vaelsys products.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability reporting policy</h2>
+      <p>
+        Vaelsys is committed to the security of our products and the protection of our customers.
+        We encourage responsible disclosure of security vulnerabilities.
+      </p>
+      <p>
+        If you believe you have identified a security vulnerability affecting a Vaelsys product or service,
+        please notify us by sending a detailed report to
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a>.
+      </p>
+      <ul>
+        <li>Include a clear description of the issue and the affected product and version.</li>
+        <li>Provide steps to reproduce the vulnerability, if possible.</li>
+        <li>Do not publicly disclose details before Vaelsys has had an opportunity to investigate and address the issue.</li>
+      </ul>
+      <p>
+        We will review your report, investigate the issue, and respond with next steps. Valid issues may result in a public
+        security advisory published on this site.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Products covered</h2>
+      <p>The following Vaelsys products are currently covered by this security advisory site:</p>
+      <ul class="product-list">
+        <li>
+          <a href="products/vaelsysv4.html" class="product-link">
+            <span class="product-name">VaelsysV4</span>
+            <span class="product-meta">Video analytics and security platform</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">This is the official Vaelsys security advisory site for product vulnerabilities.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ '/' | relative_url }}" class="logo">
+      <img src="{{ '/assets/logo.png' | relative_url }}" alt="Vaelsys" class="logo-img">
+    </a>
+    <nav class="main-nav">
+      {% if page.nav == 'root' %}
+        <a href="{{ '/' | relative_url }}" class="nav-link active">Security Advisory</a>
+      {% elsif page.nav == 'vaelsysv4' %}
+        <a href="{{ '/' | relative_url }}" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VaelsysV4</span>
+      {% elsif page.nav == 'advisory' %}
+        <a href="{{ '/' | relative_url }}" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="{{ '/products/vaelsysv4.html' | relative_url }}" class="nav-link">{{ page.product | default: 'VaelsysV4' }}</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">{{ page.notification_id | default: 'Advisory' }}</span>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
