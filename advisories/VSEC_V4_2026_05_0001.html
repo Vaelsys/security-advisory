@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2026_05_0001 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2026_05_0001</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2026_05_0001: CopyFail (CVE-2026-31431) privilege escalation</h1>
+          <p class="advisory-subtitle">
+            Logic bug in the Linux kernel's authencesn cryptographic template. It lets an unprivileged local user trigger a deterministic, controlled 4-byte write into the page cache of any readable file on the system. A single 732-byte Python script can edit a setuid binary and obtain root on essentially all Linux distributions shipped since 2017, so Debian-based VaelsysOS is also affected.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2026_05_0001</div>
+          <div><span class="meta-label">CVE Identifier:</span> CVE-2026-31431</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> Linux kernel</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-high">High</span></div>
+          <div><span class="meta-label">Status:</span> <span class="severity severity-low">Mitigated</span></div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-05-07</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-05-07</div>
+        </div>
+      </header>
+    </section>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <p>
+      The Linux version used by VaelsysOS is affected by the local privilege-escalation vulnerability
+      known as CopyFail, which may allow an attacker with the ability to execute commands as a
+      non-privileged user to obtain a root shell on the underlying operating system.
+    </p>
+
+    <p>
+      In the case of VaelsysOS, remote exploitation through the network is not expected to be possible,
+      as the platform is designed to prevent direct operating system command execution from network-accessible
+      services. Additionally, vulnerabilities that could have potentially enabled similar attack paths in previous
+      versions have already been addressed and remediated. Nevertheless, additional hardening measures and patches
+      have been implemented to ensure systems remain protected in the event that an undiscovered vulnerability could
+      provide command execution capabilities in the future.
+    </p>
+
+    <p>
+      VaelsysOS does allow limited physical command execution when an attacker gains direct physical
+      access to the video analytics device. In such scenarios, commands are executed under a heavily restricted
+      desktop user environment intended to limit system interaction and exploitation capabilities. While these
+      restrictions significantly increase the difficulty of successfully exploiting the vulnerability for
+      low-skilled attackers, practical exploitation may remain possible for determined or experienced adversaries.
+      For this reason, the security patch is considered necessary to protect devices against local attacks
+      involving physical access.
+    </p>
+  </section>
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      <ul>
+        <li>VaelsysV4 (VaelsysOS 8) – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 10) – System version <= 10.1.0.20230906 </li>
+        <li>VaelsysV4 (VaelsysOS 12) – System version <= 12.2.1.20250129 </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as <code>VSEC_V4_2026_05_0001</code> and is related to the
+        publicly disclosed Linux local privilege-escalation vulnerability known as CopyFail.
+        Additional information is available from the official disclosure at
+        <a href="https://copy.fail/">copy.fail</a>.
+      </p>
+
+      <h3>Severity</h3>
+      <p>
+        This vulnerability is considered
+        <span class="severity severity-high">High</span> severity because successful exploitation may allow
+        an attacker with access to execute commands as a non-privileged local user to escalate privileges
+        and obtain root access on the affected operating system.
+      </p>
+
+      <p>
+        In VaelsysOS, exploitation is limited to scenarios where an attacker is able to gain
+        local command execution capabilities, either through physical access to the device or through another
+        undiscovered vulnerability that enables operating system command execution. Direct remote exploitation
+        through standard network services is not expected under normal operating conditions.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability verification</h2>
+
+      <p>
+        Vaelsys references the public proof-of-concept exploit published by the researchers behind the
+        CopyFail disclosure to verify whether a target system is vulnerable to the local
+        privilege-escalation issue tracked internally as <code>VSEC_V4_2026_05_0001</code>.
+      </p>
+
+      <pre><a href="https://github.com/theori-io/copy-fail-CVE-2026-31431/blob/main/copy_fail_exp.py">copy_fail_exp.py</a></pre>
+    </section>
+
+  <section class="card">
+    <h2>Resolution</h2>
+
+    <h3>Mitigation status</h3>
+
+    <p>
+      At this time, the issue has been mitigated through additional hardening measures based on the
+      recommendations published by the researchers behind the CopyFail disclosure. These changes are
+      intended to prevent practical exploitation of the vulnerability on affected VaelsysOS systems.
+    </p>
+
+    <p>
+      The implemented protections reduce the risk of local privilege escalation by preventing the
+      known exploitation techniques currently publicly available.
+    </p>
+
+    <p>
+      Because exploitation requires local command execution capabilities, Vaelsys additionally reviewed
+      local access restrictions and reinforced protections around restricted desktop-user environments
+      to further reduce the attack surface on deployed systems.
+    </p>
+
+    <h3>Published updates</h3>
+
+    <p>
+      Updated software versions have been released for supported VaelsysV4 platforms in
+      order to mitigate this vulnerability. Customers are strongly advised to update affected systems
+      to the latest available versions through the integrated update mechanism.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="response-matrix">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Mitigated Version</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 8</td>
+            <td>All versions</td>
+            <td><span class="severity severity-high">Affected</span></td>
+            <td>Discontinued product</td>
+            <td>
+              Product is end-of-life and no security update will be released. Restrict physical access
+              to devices and consider migration to a supported VaelsysOS platform.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 10</td>
+            <td>&lt;10.1.0.20230906</td>
+            <td><span class="severity severity-low">Mitigated</span></td>
+            <td>10.1.1.20260406</td>
+            <td>
+              Publicly known exploitation techniques associated with CopyFail have been mitigated.
+              Continue restricting physical access to devices.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 12</td>
+            <td>&lt;12.2.1.20250129</td>
+            <td><span class="severity severity-low">Mitigated</span></td>
+            <td>12.2.3.20260406</td>
+            <td>
+              Publicly known exploitation techniques associated with CopyFail have been mitigated.
+              Continue restricting physical access to devices.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Workarounds and mitigations</h2>
+
+    <ul>
+      <li>
+        Restrict physical access to Vaelsys video analytics devices to authorized personnel only.
+      </li>
+
+      <li>
+        Ensure devices are updated to the latest mitigated VaelsysOS version through the
+        integrated update mechanism provided by Vaelsys.
+      </li>
+
+      <li>
+        Continue restricting network exposure of management and administrative services to trusted
+        networks only, reducing the likelihood of chained exploitation through other vulnerabilities.
+      </li>
+
+      <li>
+        Monitor systems for unauthorized physical access attempts or unexpected local user activity
+        that could indicate exploitation attempts targeting local privilege-escalation vulnerabilities.
+      </li>
+    </ul>
+  </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+
+      <p>
+        Information about this vulnerability is based in part on the public research, technical analysis,
+        and proof-of-concept material published by the researchers behind the
+        CopyFail disclosure available at
+        <a href="https://copy.fail/">copy.fail</a>.
+      </p>
+
+      <p>
+        Vaelsys also acknowledges the public security research community and the maintainers of the
+        related Linux security advisories and vulnerability tracking entries that contributed to the
+        analysis and remediation of this issue.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-05-07</strong> – Initial advisory publication for VSEC_V4_2026_05_0001 / CVE-2026-31431.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2026_05_0001.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
