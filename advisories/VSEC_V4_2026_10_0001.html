@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2026_10_0001 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2026_10_0001</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2026_10_0001: Compromised eMudhra (emSign) CA certificates trusted by VaelsysOS</h1>
+          <p class="advisory-subtitle">
+            The private keys of eight eMudhra (emSign) intermediate certificate authority certificates were generated
+            with values small enough to be recovered by brute force. Anyone holding these keys could issue TLS
+            certificates for any domain that would be accepted by systems trusting the related root certificates.
+            Mozilla, Google and Apple have distrusted the affected certificates, and Debian has removed the related
+            roots from its trusted certificate store. VaelsysOS, which is based on Debian, is also affected.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2026_10_0001</div>
+          <div><span class="meta-label">CVE Identifier:</span> N/A</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> System CA certificates (ca-certificates)</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-medium">Medium</span></div>
+          <div><span class="meta-label">Status:</span> <span class="severity severity-low">Fixed</span></div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-10-22</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-10-22</div>
+        </div>
+      </header>
+    </section>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <p>
+      The system certificate store used by VaelsysOS trusts root certificates associated with the compromised
+      eMudhra (emSign) intermediate certificate authorities. An attacker in possession of the compromised keys
+      and in a position to intercept network traffic could present forged TLS certificates that VaelsysOS
+      would accept as valid, allowing interception or manipulation of encrypted connections initiated by the device.
+    </p>
+
+    <p>
+      The connections potentially exposed are those that a VaelsysOS device initiates towards external services
+      over TLS, such as the download of system updates, outgoing event and alarm notifications (for example email
+      over TLS or HTTPS-based notifications), and web browsing from the local desktop browser.
+    </p>
+
+    <p>
+      The practical risk for VaelsysOS devices is considered low. These devices establish very few outgoing
+      connections, and alarms are commonly reported through other channels, such as alarm panels, which are not
+      affected by this issue. In addition, according to the certificate authority and the browser root programs,
+      no certificates are known to have been issued to websites or third parties from the compromised intermediate
+      certificates. Nevertheless, the affected roots have been removed from the trusted certificate store of
+      supported VaelsysOS versions to ensure that forged certificates cannot be accepted in the future.
+    </p>
+  </section>
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      <ul>
+        <li>VaelsysV4 (VaelsysOS 8) – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 10) – System version &lt;= 10.1.1.20260406</li>
+        <li>VaelsysV4 (VaelsysOS 12) – System version &lt;= 12.2.5.20260819</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as <code>VSEC_V4_2026_10_0001</code> and is related to the publicly
+        disclosed compromise of eMudhra intermediate certificate authorities in October 2026. No CVE identifier
+        has been assigned to this incident. Debian addressed it in
+        <a href="https://lists.debian.org/debian-lts-announce/2026/10/msg00039.html">DLA-4845-1</a>
+        (Debian bug #1151413) by removing the following root certificates from the trusted store:
+      </p>
+      <ul>
+        <li><code>emSign ECC Root CA - G3</code></li>
+        <li><code>Comodo AAA Services root</code></li>
+      </ul>
+
+      <h3>Severity</h3>
+      <p>
+        This vulnerability is considered
+        <span class="severity severity-medium">Medium</span> severity because it could allow an attacker to
+        intercept or manipulate TLS connections initiated by the device, breaking the confidentiality and
+        integrity guarantees of those connections.
+      </p>
+
+      <p>
+        In VaelsysOS, exploitation requires the attacker to hold the compromised keys and to be in a privileged
+        network position between the device and the remote service. Given the limited number of outgoing
+        TLS connections made by VaelsysOS devices and the absence of known certificates issued from the
+        compromised intermediates, the likelihood of exploitation is considered low.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability verification</h2>
+
+      <p>
+        Vaelsys references the public checker published by the researchers tracking this incident to verify
+        whether a browser or client still trusts the compromised certificates related to
+        <code>VSEC_V4_2026_10_0001</code>. The check can be performed from the browser available on the
+        VaelsysOS local desktop.
+      </p>
+
+      <pre><a href="https://emudhra.we-have-a-problem.com/">https://emudhra.we-have-a-problem.com/</a></pre>
+    </section>
+
+  <section class="card">
+    <h2>Resolution</h2>
+
+    <h3>Fix status</h3>
+
+    <p>
+      For VaelsysOS 12, the security updates package now requires the fixed <code>ca-certificates</code>
+      version published by Debian (<code>20250419~deb12u2</code>), which removes the affected roots. This release
+      also refreshes the minimum versions of all tracked packages to the latest Debian security updates.
+    </p>
+
+    <p>
+      For VaelsysOS 10, vaelsys has
+      applied the same change directly: the affected roots are marked as distrusted in the system
+      certificate configuration and the trusted certificate store is regenerated. This configuration is preserved
+      across later reinstallations or upgrades of the <code>ca-certificates</code> package.
+    </p>
+
+    <h3>Published updates</h3>
+
+    <p>
+      Updated software versions have been released for supported VaelsysV4 platforms in order to address
+      this vulnerability. Customers are strongly advised to update affected systems to the latest available
+      versions through the integrated update mechanism.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="response-matrix">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Fixed Version</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 8</td>
+            <td>All versions</td>
+            <td><span class="severity severity-high">Affected</span></td>
+            <td>Discontinued product</td>
+            <td>
+              Product is end-of-life and no security update will be released. Restrict network exposure and
+              consider migration to a supported VaelsysOS platform.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 10</td>
+            <td>&lt;=10.1.1.20260406</td>
+            <td><span class="severity severity-low">Fixed</span></td>
+            <td>10.1.1.20261021</td>
+            <td>
+              Affected roots distrusted by Vaelsys in the system certificate configuration.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 12</td>
+            <td>&lt;=12.2.5.20260819</td>
+            <td><span class="severity severity-low">Fixed</span></td>
+            <td>12.2.6.20261021</td>
+            <td>
+              Includes Debian <code>ca-certificates</code> 20250419~deb12u2 (DLA-4845-1).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Workarounds and mitigations</h2>
+
+    <ul>
+      <li>
+        Ensure devices are updated to the latest fixed VaelsysOS version through the integrated update
+        mechanism provided by Vaelsys.
+      </li>
+
+      <li>
+        Restrict network exposure of devices to trusted networks only, reducing the possibility of an attacker
+        intercepting TLS connections initiated by the device.
+      </li>
+      
+    </ul>
+  </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+
+      <p>
+        Information about this vulnerability is based on the public incident reports published by the browser
+        root programs and on the public tracking of the incident available at
+        <a href="https://emudhra.we-have-a-problem.com/">emudhra.we-have-a-problem.com</a>.
+      </p>
+
+      <p>
+        Vaelsys also acknowledges the security researcher who reported the weak key generation, the Mozilla,
+        Google and Apple root programs, and the Debian Security and LTS teams for the
+        <a href="https://lists.debian.org/debian-lts-announce/2026/10/msg00039.html">DLA-4845-1</a> update,
+        which contributed to the analysis and remediation of this issue.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-10-22</strong> – Initial advisory publication for VSEC_V4_2026_10_0001 / eMudhra CA compromise.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2026_10_0001.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

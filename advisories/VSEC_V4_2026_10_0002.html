@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VSEC_V4_2026_10_0002 - VaelsysV4 Security Advisory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/logo.png" alt="Vaelsys" class="logo-img">
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Security Advisory</a>
+        <span class="nav-divider">/</span>
+        <a href="../products/vaelsysv4.html" class="nav-link">VaelsysV4</a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">VSEC_V4_2026_10_0002</span>
+      </nav>
+    </div>
+  </header>
+  <p></p>
+  <main class="container advisory-detail">
+    <section class="card">
+      <header class="advisory-header">
+        <div>
+          <h1>VSEC_V4_2026_10_0002: PHP remote code execution vulnerabilities (php2shell) in the VaelsysV4 web interface</h1>
+          <p class="advisory-subtitle">
+            Two critical vulnerabilities in PHP, publicly known as "php2shell", can allow an unauthenticated remote
+            attacker to execute arbitrary code on servers that process web requests with PHP. The VaelsysV4 web
+            interface runs on PHP-FPM and is therefore affected. Vaelsys has released updated web interface
+            packages that require patched PHP builds and add additional protections against the known attack paths.
+          </p>
+        </div>
+        <div class="advisory-meta">
+          <div><span class="meta-label">Notification ID:</span> VSEC_V4_2026_10_0002</div>
+          <div><span class="meta-label">CVE Identifier:</span> CVE-2026-109618, CVE-2026-109619</div>
+          <div><span class="meta-label">Product:</span> VaelsysV4</div>
+          <div><span class="meta-label">Component:</span> PHP-FPM used by the web interface</div>
+          <div><span class="meta-label">Severity:</span> <span class="severity severity-critical">Critical</span></div>
+          <div><span class="meta-label">Status:</span> <span class="severity severity-low">Fixed</span></div>
+          <div><span class="meta-label">Initial Publication Date:</span> 2026-10-22</div>
+          <div><span class="meta-label">Last Updated:</span> 2026-10-22</div>
+        </div>
+      </header>
+    </section>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <p>
+      On 21 October 2026 the PHP project released emergency security updates for two critical vulnerabilities,
+      CVE-2026-109618 and CVE-2026-109619. According to the PHP Security Team, both can allow unauthenticated
+      remote code execution with the privileges of the web server worker on PHP installations serving web
+      requests, including PHP-FPM.
+    </p>
+
+    <p>
+      The VaelsysV4 web interface is served by nginx and PHP-FPM. An attacker able to send HTTP requests to the
+      web interface of an affected device could potentially exploit these vulnerabilities without valid
+      credentials, which could lead to some compromise of the web interface and of the data it manages.
+    </p>
+
+    <p>
+      Public proof-of-concept code exists for other configurations. The risk is highest for devices whose web interface
+      is reachable from untrusted networks such as the Internet.
+    </p>
+  </section>
+
+    <section class="card">
+      <h2>Impacted products</h2>
+      <ul>
+        <li>VaelsysV4 (VaelsysOS 8) – All versions</li>
+        <li>VaelsysV4 (VaelsysOS 10) – Web interface version &lt;= 5.1.1.20260130</li>
+        <li>VaelsysV4 (VaelsysOS 12) – Web interface version &lt;= 5.4.1.20260506</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability details</h2>
+
+      <h3>Identifier</h3>
+      <p>
+        This issue is tracked internally as <code>VSEC_V4_2026_10_0002</code> and corresponds to the following
+        PHP vulnerabilities:
+      </p>
+      <ul>
+        <li>
+          <code>CVE-2026-109618</code>
+          (<a href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w">GHSA-w8hw-w9fx-j79w</a>)
+          – <em>RCE via OOM corruption</em>. When PHP aborts a request because an allocation fails, request memory
+          that is not yet fully initialized can remain reachable and be used during shutdown. The attack
+          strategies described by PHP rely on crafted <code>multipart/form-data</code> requests.
+        </li>
+        <li>
+          <code>CVE-2026-109619</code>
+          (<a href="https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp">GHSA-6wmf-4rv5-p3rp</a>)
+          – <em>RCE via stale global state</em>. State kept by a PHP worker can point to memory owned by a
+          previous request, leading to a use-after-free in a later request handled by the same worker. One of
+          the confirmed paths is the session upload progress feature, which is enabled by default in PHP.
+        </li>
+      </ul>
+
+      <p>
+        The PHP project fixed both issues in PHP 8.2.35, 8.3.36, 8.4.27 and 8.5.12. Older, end-of-life PHP
+        branches do not receive official releases; according to CERT-EU, PHP versions from PHP 5 onwards may be
+        affected. The PHP Security Team published minimal source backports of the fix for end-of-life branches.
+      </p>
+
+      <h3>Severity</h3>
+      <p>
+        This vulnerability is considered
+        <span class="severity severity-critical">Critical</span> severity. The PHP project rates both issues
+        CVSS v4.0 9.2 (<code>CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code>).
+      </p>
+
+      <p>
+        In VaelsysV4, exploitation requires network access to the web interface of the device, but does not
+        require valid credentials. Exploitation complexity is high, but successful exploitation would allow code
+        execution with the privileges of the web interface.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vulnerability verification</h2>
+
+      <p>
+        The script below verifies that the Vaelsys fix and mitigation
+        are in place on a device; it does <strong>not</strong> attempt to exploit the vulnerability and is not a
+        proof of concept. It is deliberately not an exploit: a working exploit for CVE-2026-109618 /
+        CVE-2026-109619 is an unauthenticated remote code execution attack against PHP core that would be reusable
+        against any unpatched server on the Internet, and running it triggers memory corruption that can crash the
+        PHP workers of the device being tested. The check therefore confirms, from outside and without
+        authentication, that the device rejects the requests the vulnerability relies on, while leaving the
+        service untouched.
+      </p>
+
+      <h3>Remote verification script</h3>
+
+      <p>
+        Vaelsys provides a remote, non-destructive script that can be used to verify whether a device is
+        protected against VSEC_V4_2026_10_0002 / CVE-2026-109618 / CVE-2026-109619:
+      </p>
+
+      <pre><a href="../assets/tests/VSEC-V4-2026-10-0002.py">VSEC-V4-2026-10-0002.py</a></pre>
+
+      <p>
+        The script sends harmless <code>multipart/form-data</code> requests to the web interface, using several
+        methods and <code>Content-Type</code> spellings, and checks that every one of them is rejected before it
+        reaches PHP. No exploit payload is sent, no authentication is required, and nothing on the device is
+        modified. A normal request is also issued first, so that a device that is simply down is not reported as
+        protected.
+      </p>
+
+      <h3>Script usage</h3>
+      <pre><code>usage: VSEC-V4-2026-10-0002.py [-h] -H HOST -p PORT [-S] [-v]
+
+  required arguments:
+    -H, --host       Target host or IP address
+    -p, --port       Web interface port
+  optional arguments:
+    -S, --https      Use HTTPS (the self-signed device certificate is not verified)
+    -v, --verbose    Increase verbosity (-v, -vv, -vvv)</code></pre>
+
+      <p>
+        A protected device rejects every multipart request and the script reports <code>NOT VULNERABLE</code>
+        (exit code <code>1</code>). A device where the mitigation is missing lets the requests reach the
+        application and the script reports <code>VULNERABLE</code> (exit code <code>0</code>). If the device
+        cannot be reached, the script reports that the test could not be performed (exit code <code>2</code>).
+      </p>
+
+      <h3>Manual check</h3>
+
+      <p>
+        The same behaviour can be confirmed with a single request. On a protected device the following command
+        must return <code>403</code>:
+      </p>
+
+      <pre>curl -k -s -o /dev/null -w '%{http_code}\n' -F test=1 https://DEVICE/index.php</pre>
+    </section>
+
+  <section class="card">
+    <h2>Resolution</h2>
+
+    <h3>Fix status</h3>
+
+    <p>
+      The updated VaelsysV4 web interface packages require patched PHP builds on VaelsysOS 10 and 12.
+      The old PHP builds include the backport of the fix published by the PHP Security
+      Team for end-of-life branches, and is distributed through the PHP package repository used by Vaelsys.
+    </p>
+
+    <p>
+      In addition, the following defense-in-depth measures have been applied to the web interface:
+    </p>
+
+    <ul>
+      <li>
+        nginx rejects every request with a <code>multipart</code> content type before it reaches PHP, closing
+        the multipart-based attack paths described by the PHP project.
+      </li>
+      <li>
+        File uploads in the web interface have been reimplemented so that they no longer use <code>multipart/form-data</code>.
+      </li>
+      <li>
+        <code>session.upload_progress.enabled</code> is disabled in all PHP configurations and locked in the
+        PHP-FPM pools, so it cannot be enabled again by per-directory configuration.
+      </li>
+    </ul>
+
+    <h3>Published updates</h3>
+
+    <p>
+      Updated software versions have been released for supported VaelsysV4 platforms in order to address
+      this vulnerability. Customers are strongly advised to update affected systems to the latest available
+      versions through the integrated update mechanism.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="response-matrix">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Fixed Version</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 8</td>
+            <td>All versions</td>
+            <td><span class="severity severity-high">Affected</span></td>
+            <td>Discontinued product</td>
+            <td>
+              Product is end-of-life and no security update will be released. Do not expose the web interface to
+              public networks and consider migration to a supported VaelsysOS platform.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 10</td>
+            <td>&lt;=5.1.1.20260130</td>
+            <td><span class="severity severity-low">Fixed</span></td>
+            <td>5.1.1.20261021</td>
+            <td>
+              Updated PHP version. Multipart requests blocked at nginx.
+            </td>
+          </tr>
+
+          <tr>
+            <td>VaelsysV4 - VaelsysOS 12</td>
+            <td>&lt;=5.4.1.20260506</td>
+            <td><span class="severity severity-low">Fixed</span></td>
+            <td>5.4.1.20260506-1</td>
+            <td>
+              Updated PHP version. Multipart requests blocked at nginx.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Workarounds and mitigations</h2>
+
+    <ul>
+      <li>
+        Ensure devices are updated to the latest fixed web interface version through the integrated update
+        mechanism provided by Vaelsys.
+      </li>
+
+      <li>
+        Do not expose the web interface to public networks. Restrict access to trusted management networks or
+        VPN connections.
+      </li>
+
+      <li>
+        For systems that cannot be updated yet, block requests with a <code>multipart/form-data</code> content
+        type at the network perimeter (firewall or reverse proxy) before they reach the device. Note that file
+        uploads of unpatched web interface versions will stop working while this block is in place. The PHP
+        project considers this and other configuration measures partial mitigations that reduce, but do not
+        remove, the risk.
+      </li>
+    </ul>
+  </section>
+
+    <section class="card">
+      <h2>Acknowledgments and source</h2>
+
+      <p>
+        Information about these vulnerabilities is based on the
+        <a href="https://www.php.net/archive/2026.php">PHP security release announcement</a> and on the official
+        PHP security advisories
+        <a href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w">GHSA-w8hw-w9fx-j79w</a>
+        and
+        <a href="https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp">GHSA-6wmf-4rv5-p3rp</a>.
+      </p>
+
+      <p>
+        Vaelsys acknowledges the PHP Security Team for the fixes and for the backports for end-of-life PHP
+        branches, Ondřej Surý for the patched PHP packages, and CERT-EU and the
+        <a href="https://github.com/NCSC-NL/php2shell">NCSC-NL</a> for their public guidance, which contributed to
+        the analysis and remediation of this issue.
+      </p>
+    </section>
+
+    <section class="card card-muted">
+      <h2>Contact and reporting</h2>
+      <p>
+        To report a suspected security issue in Vaelsys products, contact
+        <a href="mailto:security@vaelsys.com">security@vaelsys.com</a> following the guidance on the
+        <a href="../index.html">Vaelsys security advisory main page</a>.
+      </p>
+    </section>
+
+    <section class="card change-log">
+      <h2>Change log</h2>
+      <ul>
+        <li><strong>2026-10-22</strong> – Initial advisory publication for VSEC_V4_2026_10_0002 / CVE-2026-109618, CVE-2026-109619.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vaelsys. All rights reserved.</p>
+      <p class="footer-note">Vaelsys security advisory VSEC_V4_2026_10_0002.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
